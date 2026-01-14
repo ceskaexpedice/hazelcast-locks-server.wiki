@@ -45,44 +45,33 @@ jinak se klient ke clusteru nepřipojí.
 Výchozí hodnota akubrasync reflektuje primární použití v Akubře.
 
 Doporučení
-
-lokální vývoj: akubrasync
-
-produkce: explicitně nastavit (např. kramerius-sync)
+- lokální vývoj: akubrasync
+- produkce: explicitně nastavit (např. kramerius-sync)
 
 ## HAZELCAST_USER
 
 Logický identifikátor prostředí nebo uživatele.
 
 Slouží k:
-
-oddělení prostředí (dev / test / prod)
-
-jednodušší identifikaci instance v logách a konfiguraci
+- oddělení prostředí (dev / test / prod)
+- jednodušší identifikaci instance v logách a konfiguraci
 
 Nemá bezpečnostní význam (nejde o autentizační mechanismus).
 
 ## Chovani pri startu
 Při startu server:
-
-načte proměnné prostředí
-
-aplikuje výchozí hodnoty, pokud nejsou definovány
-
-vytvoří objekt HazelcastConfiguration
-
-zajistí existenci Hazelcast server node
+- načte proměnné prostředí
+- aplikuje výchozí hodnoty, pokud nejsou definovány
+- vytvoří objekt HazelcastConfiguration
+- zajistí existenci Hazelcast server node
 
 Server běží až do obdržení signálu k ukončení procesu (SIGTERM, CTRL+C),
 na který reaguje korektním shutdownem Hazelcast instance.
 
 ## Vztah ke klientum
 Klientské aplikace (např. Akubra):
-
-nečtou tyto proměnné
-
-musí mít kompatibilní Hazelcast konfiguraci
-
+- nečtou tyto proměnné
+- musí mít kompatibilní Hazelcast konfiguraci
 zejména shodný název instance (HAZELCAST_INSTANCE)
 
 Hazelcast Locks Server je z pohledu klientů
