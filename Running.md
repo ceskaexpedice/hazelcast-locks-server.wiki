@@ -12,11 +12,11 @@ Pro rychlý start serveru bez Dockeru lze spustit server pomocí Java příkazu:
 ```
 java -cp ".;hazelcast-all-3.11.2.jar;hazelcast-locks-server-1.0.jar" \
     org.ceskaexpedice.hazelcast.HazelcastServerNodeStarter
-```
-    
+``` 
+  
 1. Ujistěte se, že máte Javu nainstalovanou (Java 21 doporučeno).
 2. Zkopírujte JAR soubory `hazelcast-all-3.11.2.jar` a
-   `hazelcast-locks-server-1.0.jar` do stejného adresáře.
+   `hazelcast-locks-server-1.0.jar` do stejného adresáře. Pokud mate novejsi verze , tak upravte cisla verzi jar souboru
 3. Volitelně nastavte environment proměnné:
     - HAZELCAST_CONFIG_FILE – cesta ke konfiguračnímu XML souboru Hazelcastu
     - HAZELCAST_INSTANCE – název Hazelcast instance (default: akubrasync)
