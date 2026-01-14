@@ -1,4 +1,4 @@
-# Getting Started
+# Deployment
 
 Tato stránka popisuje, jak spustit Hazelcast Locks Server pro lokální vývoj
 i produkční prostředí. Před spuštěním doporučujeme zkontrolovat

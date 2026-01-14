@@ -37,5 +37,5 @@ Konfigurace služby je prováděna výhradně pomocí proměnných prostředí.
 
 - [Architecture](Architecture) – architektura a role jednotlivých komponent
 - [Configuration](Configuration) – konfigurační proměnné
-- [Deployment](Deployment) – provoz v Dockeru a produkční nasazení
+- [Deployment](Deployment) – jak spustit
 
