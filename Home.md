@@ -1,7 +1,7 @@
 # Hazelcast Locks Server
 
 Hazelcast Locks Server je lehká Java služba poskytující **distribuované
-read/write zámky** postavené na technologii Hazelcast.
+zámky** postavené na technologii Hazelcast.
 
 Primárně je využívána projektem **Akubra repository** pro synchronizaci
 souběžného přístupu ke sdíleným prostředkům napříč více JVM procesy,
