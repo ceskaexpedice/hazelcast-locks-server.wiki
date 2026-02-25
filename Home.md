@@ -14,9 +14,10 @@ získávání a uvolňování zámků.
 ## Hlavní vlastnosti
 
 - Centralizovaná koordinace zámků
-- Podpora read / write zámků
+- Podpora "lease time" zamku. Jde o cas, po ktery zamek server drzi, nez je uvolnen 
+- Zamek ma sve jmeno a je exkluzivni v ramci ruznych klientskych threads; je reentrantni v ramci jednoho thread 
 - Implementace založená na Hazelcastu
-- Bez aplikační logiky a perzistence
+- Bez perzistence
 - Navrženo jako samostatná služba (typicky běžící v Dockeru)
 
 ## Typické scénáře použití
