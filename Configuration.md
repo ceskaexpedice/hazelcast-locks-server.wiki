@@ -78,7 +78,7 @@ Hazelcast Locks Server je z pohledu klientů
 externí infrastrukturní služba.
 
 ### Java client
-Pro demonstraci klientske casti pro pramci se zamky uvadime nasledujici kod:
+Pro demonstraci klientske casti pro praci se zamky uvadime nasledujici kod:
 ```
     @BeforeAll
     static void beforeAll() {
