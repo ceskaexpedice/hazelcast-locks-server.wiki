@@ -70,9 +70,68 @@ na který reaguje korektním shutdownem Hazelcast instance.
 
 ## Vztah ke klientum
 Klientské aplikace (např. Akubra):
-- nečtou tyto proměnné
+- načtou tyto proměnné
 - musí mít kompatibilní Hazelcast konfiguraci
 zejména shodný název instance (HAZELCAST_INSTANCE)
 
 Hazelcast Locks Server je z pohledu klientů
 externí infrastrukturní služba.
+
+### Java client
+In order to use this module in your application you need to obtain a singleton object implementing AkubraRepository interface and provide all necessary configuration parameters.
+This object will then be shared accross your code and used for ingestion and querying data. Here is an example from Kramerius:
+```
+public class AkubraRepositoryProvider implements Provider<AkubraRepository> {
+
+    private static final java.util.logging.Logger LOGGER = java.util.logging.Logger.getLogger(AkubraRepositoryProvider.class.getName());
+
+    @Override
+    public AkubraRepository get() {
+        String objectPath = KConfiguration.getInstance().getProperty("objectStore.path");
+        String objectPattern = KConfiguration.getInstance().getProperty("objectStore.pattern");
+        String datastreamStorePath = KConfiguration.getInstance().getProperty("datastreamStore.path");
+        String datastreamStorePattern = KConfiguration.getInstance().getProperty("datastreamStore.pattern");
+
+        String solrProcessingHost = KConfiguration.getInstance().getSolrProcessingHost();
+
+        File hazelcastConfigFile = KConfiguration.getInstance().findConfigFile("hazelcast.clientconfig");
+        String hazelcastConfigFileS = (hazelcastConfigFile != null && hazelcastConfigFile.exists()) ? hazelcastConfigFile.getAbsolutePath() : null;
+        String hazelcastInstance = KConfiguration.getInstance().getConfiguration().getString("hazelcast.instance");
+        String hazelcastUser = KConfiguration.getInstance().getConfiguration().getString("hazelcast.user");
+        String waitTimeS = KConfiguration.getInstance().getConfiguration().getString("hazelcast.waitTime");
+        Long waitTime = waitTimeS != null ? Long.parseLong(waitTimeS) : null;
+        String leaseTimeS = KConfiguration.getInstance().getConfiguration().getString("hazelcast.leaseTime");
+        Long leaseTime = leaseTimeS != null ? Long.parseLong(leaseTimeS) : null;
+
+        // HAZELCAST SERVER ADDRESS
+        String env = System.getenv("HAZELCAST_SERVER_ADDRESSES");
+        List<String> envAddresses = env != null && !env.isEmpty()
+                ? Arrays.asList(env.split(","))
+                : new ArrayList<>();
+
+        List<String> address = Lists.transform(KConfiguration.getInstance().getConfiguration().getList("hazelcast.server.addresses", new ArrayList<>()), Functions.toStringFunction());
+
+        HazelcastConfiguration hazelcastConfig = new HazelcastConfiguration.Builder()
+                .hazelcastClientConfigFile(hazelcastConfigFileS)
+                .hazelcastInstance(hazelcastInstance)
+                .setHazelcastServers( env != null && !env.isEmpty() ? envAddresses.toArray(new String[0]) : address.toArray(new String[0]))
+                .hazelcastUser(hazelcastUser)
+                .waitTimeSecs(waitTime) // default 120 sec
+                .leaseTimeSecs(leaseTime) // default 120 sec
+                .build();
+
+        RepositoryConfiguration config = new RepositoryConfiguration.Builder()
+                .processingIndexHost(solrProcessingHost)
+                .objectStorePath(objectPath)
+                .objectStorePattern(objectPattern)
+                .datastreamStorePath(datastreamStorePath)
+                .datastreamStorePattern(datastreamStorePattern)
+                .hazelcastConfiguration(hazelcastConfig)
+                .build();
+
+        AkubraRepository akubraRepository = AkubraRepositoryFactory.createRepository(config);
+        return akubraRepository;
+    }
+
+}
+```
