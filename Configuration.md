@@ -128,4 +128,13 @@ Pro demonstraci klientske casti pro praci se zamky uvadime nasledujici kod:
                 .build();
         return hazelcastConfig;
     }
+    
+    private static void ensureHazelcastClientNode(HazelcastConfiguration hazelcastConfig) {
+        try {
+            hazelcastClientNode.ensureHazelcastNode(hazelcastConfig);
+        } catch (Exception e) {
+            System.out.println("Hazelcast lock service could not be created:" + e.toString());
+        }
+    }
+
 ```
