@@ -104,7 +104,7 @@ Pro demonstraci klientske casti pro praci se zamky uvadime nasledujici kod:
                              LockOperation<T> operation) throws TimeoutException {
         try {
             var lock = node.getHzInstance().getLock(lockName);
-            if (lock.tryLock(config.getWaitTimeSecs(), TimeUnit.SECONDS, config.getLeaseTimeSecs(), TimeUnit.HOURS)) {
+            if (lock.tryLock(config.getWaitTimeSecs(), TimeUnit.SECONDS, config.getLeaseTimeSecs(), TimeUnit.SECONDS)) {
                 try {
                     return operation.execute();
                 } finally {
