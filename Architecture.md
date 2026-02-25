@@ -19,9 +19,8 @@ mezi klienty.
 
 - Běží jako samostatný Java proces
 - Hostuje Hazelcast datové struktury
-- Spravuje distribuované read/write zámky
+- Spravuje distribuované zámky
 - Slouží jako centrální synchronizační bod
-- Může běžet jako single-node nebo multi-node cluster
 
 ### Klientské aplikace (např. Akubra)
 
@@ -46,13 +45,8 @@ Tento přístup eliminuje potřebu:
 ## Model nasazení
 
 Ve většině nasazení:
-- postačuje **jedna instance Hazelcast Locks Server**
 - server běží v Dockeru
 - klienti se připojují přes interní síť
-
-Architektura umožňuje horizontální škálování,
-avšak z důvodu jednoduchosti je preferováno single-node řešení,
-pokud nejsou kladeny vyšší nároky na dostupnost.
 
 ## Vztah k Akubře
 
